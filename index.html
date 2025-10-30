@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mapa Interactivo - Tecnoparque Yamboró</title>
+  <style>
+    :root {
+      --stroke: #222;
+      --tooltip-bg: rgba(0,0,0,0.85);
+      --tooltip-radius: 8px;
+    }
+    html,body { margin:0; padding:0; background:url('../assets/vista4.jpeg');   background-size: cover; background-position: center; }
+    .map-wrap,g { width:100%; max-width:100%; margin:0; }
+    svg { width:100%; height:100%; display:block; margin:0; padding:0; }
+
+    .area { stroke:var(--stroke); stroke-width:2; cursor:pointer; transition:fill-opacity .25s, stroke-width .2s; }
+    .area:hover, .area.hover { fill-opacity:.9; stroke-width:3; }
+
+    .tooltip { position:fixed; pointer-events:none; background:var(--tooltip-bg); color:#fff; padding:10px 14px; border-radius:var(--tooltip-radius); font-size:14px; line-height:1.3; opacity:0; transform:translate(-50%,-120%); transition:opacity .15s, transform .15s; z-index:9999; }
+    .tooltip.show { opacity:1; transform:translate(-50%,-140%); }
+    .tooltip .title { font-weight:700; margin-bottom:4px; }
+
+
+  </style>
+</head>
+<body>
+  <div class="map-wrap">
+    <svg id="map-svg" viewBox="0 0 4918.96 2141.5" xmlns="http://www.w3.org/2000/svg">
+      <g id="areas" transform="translate( -4000, -400) scale(1.9)">
+        <polygon id="area-1" class="area" points="2815.76 1629.58 2643.25 1674.51 2277.34 1700.33 2268.23 1617.77 2346.3 1320.12 2306.01 1156.26 2328.13 1045.25 2468.85 534.7 2512.28 390.18 2580.49 899.49 2553.28 940.76 2619.15 1061.49 2675.99 1179.15 2721.46 1297.38 2757.89 1384.53 2770.47 1384.03 2782.85 1515.65 2815.76 1629.58" fill="#f59f52" fill-opacity="0.6" />
+        <polygon id="area-2" class="area" points="3170.14 263.49 3049.63 305.88 2953.29 409.69 2864.71 558.43 3012.5 733.78 3105.73 693.34 3143.24 739.19 3211.45 759.65 3211.45 702.81 3248.97 614.14 3330.81 574.35 3396.76 461.8 3429.07 384.21 3294.02 335.7 3256.94 243.85 3238.96 243.07 3170.14 263.49" fill="#73be8b" fill-opacity="0.6" />
+        <polygon id="area-3" class="area" points="3539.99 1486.1 3362.14 1461.84 3179.23 1449.72 2979.65 1546.22 2913.97 1593.21 2815.76 1629.58 2782.85 1515.65 2770.47 1384.03 2905.63 1345.13 2873.8 1247.36 2905.63 1238.26 3038.64 1239.71 3114.81 1240.54 3208.03 1201.89 3280.79 1147.32 3462.68 1117.76 3473.07 1146.18 3505.88 1235.99 3512.2 1371.4 3539.99 1486.1" fill="#e94445" fill-opacity="0.6" />
+        <polygon id="area-4" class="area" points="3777.44 946.51 3728.45 1061.49 3677.72 1163.9 3657.29 1194.68 3505.88 1235.99 3473.07 1146.18 3462.68 1117.76 3280.79 1147.32 3208.03 1201.89 3114.81 1240.54 3038.64 1239.71 2905.63 1238.26 2873.8 1247.36 2835.15 1167.28 2817.46 1135.95 2837.42 1098.05 2890.22 1182.94 2937.46 1142.77 3158.01 1045 3094.35 849.46 3075.57 822.93 3012.49 733.78 3105.72 693.34 3143.23 739.19 3211.44 759.65 3342.18 788.08 3458.14 797 3563.86 827.86 3575.15 832.94 3632.07 858.56 3777.44 946.51" fill="#ae61a3" fill-opacity="0.6" />
+        <polygon id="area-5" class="area" points="4419.9 1008.62 4146.81 1202.64 4101.59 1142.77 3831.02 1322.39 3677.72 1163.9 3728.46 1061.49 3777.44 946.51 3632.07 858.56 3563.86 827.86 3458.14 797 3342.18 788.08 3211.44 759.65 3211.44 702.81 3248.96 614.14 3330.81 574.35 3396.75 461.8 3429.07 384.21 3574.68 433.5 3622.95 497.39 3675.61 441.09 3733.18 474.73 3934.2 515.86 4068.2 522.43 4089.47 491.49 4136.5 563.37 4419.9 1008.62" fill="#5383c3" fill-opacity="0.6" />
+        <polygon id="area-6" class="area" points="4306.98 494.77 4221.56 412.29 4089.47 491.49 4419.9 1008.62 4146.81 1202.64 4101.59 1142.77 3831.02 1322.39 3677.72 1163.9 3657.29 1194.68 3505.88 1235.99 3512.2 1371.4 3539.99 1486.1 3723.4 1519.45 3897.72 1622.52 4526.77 1210.23 4634.39 1117.76 4306.98 494.77" fill="#848484" fill-opacity="0.6" />
+        <polygon id="area-7" class="area" points="2873.8 1247.36 2905.63 1345.13 2770.47 1384.03 2757.89 1384.53 2721.46 1297.38 2675.99 1179.15 2619.15 1061.49 2553.28 940.76 2580.49 899.49 2664.62 958.6 2777.55 942.31 2937.46 1142.77 2890.22 1182.94 2837.42 1098.05 2817.46 1135.95 2835.15 1167.28 2873.8 1247.36" fill="#848484" fill-opacity="0.6" />
+        <polygon id="area-8" class="area" points="3158.01 1045 2937.46 1142.77 2777.55 942.31 2664.62 958.6 2580.49 899.49 2512.28 390.18 2790.43 591.02 2864.7 558.43 3012.49 733.78 3075.57 822.93 3094.35 849.46 3158.01 1045" fill="#f9e26a" fill-opacity="0.6" />
+      </g>
+    </svg>
+  </div>
+
+  <div id="tooltip" class="tooltip"><div class="title">Área</div><div class="desc">Descripción</div></div>
+
+  <script>
+    const data = {
+      'area-1': {name:'Área 1',desc:'Bosque norte del Tecnoparque.'},
+      'area-2': {name:'Área 2',desc:'Zona de loma este.'},
+      'area-3': {name:'Área 3',desc:'Pradera central.'},
+      'area-4': {name:'Área 4',desc:'Humedal y su entorno.'},
+      'area-5': {name:'Área 5',desc:'Mirador panorámico.'},
+      'area-6': {name:'Área 6',desc:'Sendero ecológico.'},
+      'area-7': {name:'Área 7',desc:'Valle con vegetación.'},
+      'area-8': {name:'Área 8',desc:'Arboleda y colinas.'}
+    };
+
+    const tooltip=document.getElementById('tooltip');
+    const title=tooltip.querySelector('.title');
+    const desc=tooltip.querySelector('.desc');
+    document.querySelectorAll('.area').forEach(a=>{
+      a.addEventListener('mousemove',e=>{
+        const id=a.id,info=data[id];
+        title.textContent=info?info.name:id;
+        desc.textContent=info?info.desc:'';
+        tooltip.style.left=e.clientX+'px';
+        tooltip.style.top=e.clientY+'px';
+        tooltip.classList.add('show');
+      });
+      a.addEventListener('mouseleave',()=>tooltip.classList.remove('show'));
+    });
+  </script>
+</body>
+</html>
